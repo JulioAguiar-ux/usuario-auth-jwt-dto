@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Body, Param, Put, Delete } from '@nestjs/common';
 import { UsuarioService } from './usuario.service';
 import { CreateUsuarioDto } from '../usuario/dto/usuario.dto';
+import { UpdateUsuarioDto } from '../auth/dto/update-usuario.dto';
 
 @Controller('usuarios')
 export class UsuarioController {
@@ -23,7 +24,7 @@ export class UsuarioController {
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() data: CreateUsuarioDto) {
+  update(@Param('id') id: string, @Body() data: UpdateUsuarioDto) {
     return this.usuarioService.update(Number(id), data);
   }
 

@@ -1,18 +1,30 @@
 import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
+
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { JwtModule } from '@nestjs/jwt';
-import { UsuarioModule } from '../usuario/usuario.module'; // 👈 IMPORTANTE
+import { UsuarioModule } from '../usuario/usuario.module';
+import { JwtStrategy } from './jwt.strategy';
+
 
 @Module({
   imports: [
-    UsuarioModule, 
+    UsuarioModule,
+
+    PassportModule,
+
     JwtModule.register({
       secret: 'chave-secreta-backend',
       signOptions: { expiresIn: '1h' },
     }),
   ],
+
   controllers: [AuthController],
-  providers: [AuthService],
+
+  providers: [
+    AuthService,
+    JwtStrategy,
+  ],
 })
 export class AuthModule {}

@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, MinLength, IsOptional} from 'class-validator';
 
 export class CreateUsuarioDto {
 
@@ -12,4 +12,11 @@ export class CreateUsuarioDto {
   @IsNotEmpty()
   @MinLength(6)
   senha!: string;
+
+  @IsOptional()
+  bio?: string;
+
+  @IsOptional()
+avatar?: string;
+
 }

@@ -14,4 +14,11 @@ export class Usuario {
 
   @Column()
   senha!: string;
+
+@Column({ nullable: true })
+bio!: string;
+
+@Column({ nullable: true })
+avatar!: string;
+
 }
